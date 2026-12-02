@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Cerámica Rosalía">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&amp;family=Cormorant+Garamond:wght@500&amp;display=block');
+    .nombre { font-family: 'Kaushan Script', cursive; font-size: 132px; }
+    .ceramica { font-family: 'Cormorant Garamond', serif; font-size: 30px; letter-spacing: 14px; }
+  </style>
+  <defs>
+    <!-- Barro: bordes irregulares + relieve con luz rasante -->
+    <filter id="barro" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="ondas"/>
+      <feDisplacementMap in="SourceGraphic" in2="ondas" scale="7" result="forma"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grano"/>
+      <feDiffuseLighting in="grano" surfaceScale="1.6" lighting-color="#f5ddd0" result="luz">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="luz" in2="forma" operator="in" result="luzForma"/>
+      <feBlend in="forma" in2="luzForma" mode="multiply" result="textura"/>
+      <feGaussianBlur in="forma" stdDeviation="1.5" result="sombra0"/>
+      <feOffset in="sombra0" dx="2" dy="3" result="sombra1"/>
+      <feFlood flood-color="#2e120c" flood-opacity=".35"/>
+      <feComposite in2="sombra1" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="textura"/></feMerge>
+    </filter>
+    <!-- Pincel: trazo con cerdas (rayado fino) y bordes deshilachados -->
+    <filter id="pincel" x="-5%" y="-50%" width="110%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.6" numOctaves="2" seed="11" result="cerdas"/>
+      <feDisplacementMap in="SourceGraphic" in2="cerdas" scale="14" result="trazo"/>
+      <feColorMatrix in="cerdas" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="huecos"/>
+      <feComposite in="trazo" in2="huecos" operator="in"/>
+    </filter>
+    <linearGradient id="terracota" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c24e30"/>
+      <stop offset="1" stop-color="#7a2216"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M70 196 C 180 168, 330 214, 470 184 S 590 170, 610 176" fill="none"
+        stroke="#d4795a" stroke-width="30" stroke-linecap="round" filter="url(#pincel)" opacity=".85"/>
+  <text class="ceramica" x="322" y="48" text-anchor="middle" fill="#5e261b">CERÁMICA</text>
+  <text class="nombre" x="320" y="190" text-anchor="middle" fill="url(#terracota)" filter="url(#barro)">Rosalía</text>
+</svg>

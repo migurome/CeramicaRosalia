@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerámica Rosalía</title>
+<meta name="description" content="Escultura y cerámica hecha a mano por Rosalía.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --arcilla: #f1dfd3;   /* fondo: barro crudo */
+    --engobe: #f8ece4;
+    --terracota: #a63a24;
+    --siena: #7a2618;
+    --ocre: #d9825e;
+    --tierra: #3e1c15;    /* texto y secciones oscuras */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font: 400 1.2rem/1.6 'Cormorant Garamond', Georgia, serif;
+    color: var(--tierra);
+    background: var(--arcilla);
+    /* grano sutil de arcilla */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  }
+  a { color: var(--terracota); }
+
+  header { min-height: 92vh; display: grid; place-items: center; text-align: center; padding: 3rem 1.5rem; }
+  .logo { width: min(640px, 92vw); aspect-ratio: 640 / 260; display: block; margin: 0 auto; pointer-events: none; }
+  header p { font-style: italic; font-size: 1.45rem; color: var(--siena); margin-top: 1rem; }
+  nav { margin-top: 2.5rem; display: flex; gap: 2rem; justify-content: center; letter-spacing: .25em; text-transform: uppercase; font-size: .9rem; }
+  nav a { color: var(--tierra); text-decoration: none; border-bottom: 2px solid var(--ocre); padding-bottom: .2rem; }
+
+  h2 { font: 400 clamp(2.2rem, 6vw, 3rem) 'Kaushan Script', cursive; color: var(--terracota); text-align: center; margin-bottom: 2.5rem; }
+  section { padding: 5rem 1.5rem; }
+
+  .obras { display: flex; flex-direction: column; align-items: center; gap: 4rem; }
+  figure { text-align: center; width: min(100%, 760px); min-height: 92svh; display: flex; flex-direction: column; justify-content: center; }
+  figure .peana {
+    background: radial-gradient(closest-side at 50% 60%, #e8c2ae, transparent);
+    height: min(76svh, 125vw); padding: 1rem;
+  }
+  figure img {
+    width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(6px 14px 14px rgba(62, 28, 21, .38));
+    transition: transform .4s ease;
+  }
+  figure:hover img { transform: translateY(-6px) rotate(-1deg); }
+  figcaption { font-family: 'Kaushan Script', cursive; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--siena); margin-top: .5rem; }
+  figcaption small { display: block; font: italic 1rem 'Cormorant Garamond', serif; color: #7f5145; }
+
+  #sobre { background: var(--tierra); color: var(--engobe); }
+  #sobre h2 { color: var(--ocre); }
+  #sobre p { max-width: 38rem; margin: 0 auto 1.2rem; text-align: center; font-size: 1.3rem; }
+
+  #contacto { text-align: center; }
+  #contacto small { display: block; margin-top: 2rem; color: #7f5145; }
+
+  /* barra fija: aparece al dejar atrás la cabecera */
+  .barra {
+    position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: .6rem 1.5rem; background: rgba(241, 223, 211, .92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid #dfb9a6; transform: translateY(-100%); transition: transform .35s ease;
+  }
+  .barra.visible { transform: none; }
+  .barra a.marca { font: 1.6rem 'Kaushan Script', cursive; color: var(--terracota); text-decoration: none; }
+  .barra nav { margin: 0; gap: 1.5rem; font-size: .8rem; }
+
+  /* aparición suave de cada obra al entrar en pantalla */
+  figure { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  figure.vista { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { figure, .barra { transition: none; } }
+
+  /* móvil */
+  @media (max-width: 600px) {
+    body { font-size: 1.1rem; }
+    section { padding: 3.5rem 1rem; }
+    nav { gap: 1.1rem; letter-spacing: .15em; font-size: .8rem; flex-wrap: wrap; }
+    .barra { justify-content: center; padding: .7rem 1rem; }
+    .barra a.marca { display: none; }
+    .barra nav { gap: 1rem; font-size: .72rem; }
+    figure:hover img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><object class="logo" type="image/svg+xml" data="logo.svg" aria-label="Cerámica Rosalía">Cerámica Rosalía</object></h1>
+    <p>Barro modelado a mano, cuerpo a cuerpo</p>
+    <nav><a href="#obras">Obras</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<div class="barra" aria-hidden="true">
+  <a class="marca" href="#" tabindex="-1">Rosalía</a>
+  <nav><a href="#obras" tabindex="-1">Obras</a><a href="#sobre" tabindex="-1">Sobre mí</a><a href="#contacto" tabindex="-1">Contacto</a></nav>
+</div>
+
+<section id="obras">
+  <h2>Obras</h2>
+  <div class="obras">
+    <figure><div class="peana"><img src="obras/cantaro.webp" alt="Cántaro de barro crudo con cuello inclinado y borde ondulado" loading="lazy"></div>
+      <figcaption>Cántaro<small>Barro crudo</small></figcaption></figure>
+    <figure><div class="peana"><img src="obras/confusion.webp" alt="Busto masculino blanco con un cerebro modelado en la cadera" loading="lazy"></div>
+      <figcaption>Confusión<small>Busto</small></figcaption></figure>
+    <figure><div class="peana"><img src="obras/separador.webp" alt="Pieza de terracota con incisiones blancas entrecruzadas" loading="lazy"></div>
+      <figcaption>Separador<small>Terracota y engobe</small></figcaption></figure>
+    <figure><div class="peana"><img src="obras/torso.webp" alt="Torso femenino de barro con el borde superior en diagonal" loading="lazy"></div>
+      <figcaption>Torso<small>Barro crudo</small></figcaption></figure>
+    <figure><div class="peana"><img src="obras/venus.webp" alt="Figura femenina voluminosa, blanca con franjas de terracota" loading="lazy"></div>
+      <figcaption>Venus<small>Engobe sobre terracota</small></figcaption></figure>
+  </div>
+</section>
+
+<section id="sobre">
+  <h2>Sobre mí</h2>
+  <p>Soy Rosalía. Trabajo el barro con las manos y el pincel: formas que nacen del cuerpo, superficies que guardan la huella del gesto.</p>
+  <p>Cada pieza es única, modelada y acabada en mi taller.</p>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>¿Te interesa una pieza o un encargo? Escríbeme a <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+  <small>© Cerámica Rosalía</small>
+</section>
+
+<script>
+  const aparecer = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vista'); aparecer.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('figure').forEach(f => aparecer.observe(f));
+
+  // La barra fija se muestra cuando la cabecera sale de pantalla.
+  const barra = document.querySelector('.barra');
+  new IntersectionObserver(([e]) => {
+    barra.classList.toggle('visible', !e.isIntersecting);
+    barra.toggleAttribute('aria-hidden', e.isIntersecting);
+    barra.querySelectorAll('a').forEach(a => a.tabIndex = e.isIntersecting ? -1 : 0);
+  }).observe(document.querySelector('header'));
+</script>
+</body>
+</html>
